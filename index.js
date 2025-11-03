@@ -1,5 +1,9 @@
 let selectedMagyar = null;
 let selectedAngol = null;
+let selectedMagyarBtn = null;
+let selectedAngolBtn = null;
+let helyescount= 0;
+let roszcount= 0;
 
 function Start() {
     const Magyar_szavak = document.getElementById("Magyar_szavak");
@@ -8,39 +12,41 @@ function Start() {
         const rnd = Math.floor(Math.random() * words.length);
         const p0 = document.createElement("p");
         const p1 = document.createElement("p");
-        p0.innerHTML = `<button class="Szó" onclick="selectMagyar(${rnd})">${words[rnd].hu}</button>`;
-        p1.innerHTML = `<button class="Szó" onclick="selectAngol(${rnd})">${words[rnd].en}</button>`;
+        p0.innerHTML = `<button class="Szó" onclick="selectMagyar(${rnd}, this)">${words[rnd].hu}</button>`;
+        p1.innerHTML = `<button class="Szó" onclick="selectAngol(${rnd}, this)">${words[rnd].en}</button>`;
         Magyar_szavak.appendChild(p0);
         Angol_szavak.appendChild(p1);
     }
 }
 
-function selectMagyar(idx) {
+function selectMagyar(idx, btn) {
     selectedMagyar = idx;
+    selectedMagyarBtn = btn;
     checkMatch();
 }
 
-function selectAngol(idx) {
+function selectAngol(idx, btn) {
     selectedAngol = idx;
+    selectedAngolBtn = btn;
     checkMatch();
 }
 
 function checkMatch() {
     const helyes = document.getElementById("helyes");
-    var helyescount= 0;
-    var roszcount= 0;
     const rosz = document.getElementById("rosz");
     if (selectedMagyar !== null && selectedAngol !== null) {
         if (selectedMagyar === selectedAngol) {
-            alert("Helyes párosítás!");
-            helyescount= helyescount+1;
+            helyescount+= 1;
             helyes.textContent = "Helyes megoldás: "+ helyescount
+            selectedMagyarBtn.style.backgroundColor = "green";
+            selectedAngolBtn.style.backgroundColor = "green";
         } else {
-            roszcount= roszcount+1;
+            roszcount+= 1;
             rosz.textContent = "Nem Jó: "+ roszcount
-            alert("Nem megfelelő párosítás.");
         }
         selectedMagyar = null;
         selectedAngol = null;
+        selectedMagyarBtn = null;
+        selectedAngolBtn = null;
     }
 }
