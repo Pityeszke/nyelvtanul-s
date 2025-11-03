@@ -27,7 +27,7 @@ div p{
     justify-content: center;
     gap: 50px;
 }
-#Szó{
+.Szó{
     font-weight: bold;
     border: none;
 }
