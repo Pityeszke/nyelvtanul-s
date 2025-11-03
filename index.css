@@ -6,17 +6,28 @@ button{
     margin: 20px auto;
     padding: 10px 20px;
     font-size: 16px;
+    cursor: pointer;
 }
-#Szavak{
+div{
     width: 200px;
-    margin: 0 auto;
-    
+    margin: 10px auto;
+    display: flex;
+    flex-direction: column;
 }
-#Szavak p{
+div p{
     text-align: center;
     font-size: 18px;
     margin: 5px 0;
-    border: 1px solid black;
     padding: 5px;
     width: 200px;
+}
+#szavak_container{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 50px;
+}
+#Szó{
+    font-weight: bold;
+    border: none;
 }
