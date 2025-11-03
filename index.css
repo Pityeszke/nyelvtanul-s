@@ -7,3 +7,16 @@ button{
     padding: 10px 20px;
     font-size: 16px;
 }
+#Szavak{
+    width: 200px;
+    margin: 0 auto;
+    
+}
+#Szavak p{
+    text-align: center;
+    font-size: 18px;
+    margin: 5px 0;
+    border: 1px solid black;
+    padding: 5px;
+    width: 200px;
+}
